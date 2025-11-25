@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Jogador</title>
+</head>
+<body>
+  <h2>Monitoramento do Jogador</h2>
+
+  <label>Escolha o jogador:</label>
+  <select id="jogador">
+    <option value="jogador1">Jogador 1</option>
+    <option value="jogador2">Jogador 2</option>
+    <option value="jogador3">Jogador 3</option>
+  </select>
+  <button onclick="entrar()">Entrar</button>
+
+  <h3>Dados recebidos:</h3>
+  <pre id="saida"></pre>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    const socket = io("http://localhost:3000");
+    const saida = document.getElementById("saida");
+
+    function entrar() {
+      const jogadorId = document.getElementById("jogador").value;
+      socket.emit("entrarJogador", jogadorId);
+      saida.textContent = "Aguardando dados...";
+    }
+
+    socket.on("dadosSensor", dados => {
+      saida.textContent = JSON.stringify(dados, null, 2);
+    });
+  </script>
+</body>
+</html>
